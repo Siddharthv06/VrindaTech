@@ -6,11 +6,11 @@ import type {
 } from '@/types';
 
 const NEED_OPTIONS: { value: ProjectNeed; label: string }[] = [
-  { value: 'website', label: 'New website' },
-  { value: 'redesign', label: 'Redesign' },
-  { value: 'web-app', label: 'Web app' },
+  { value: 'website', label: 'Website & UI/UX' },
   { value: 'ecommerce', label: 'E-commerce' },
-  { value: 'advice', label: 'Not sure — advise me' },
+  { value: 'web-app', label: 'SEO, Local SEO & GEO' },
+  { value: 'redesign', label: 'Google Ads & Social Channels' },
+  { value: 'advice', label: 'Full Design + Growth' },
 ];
 
 const CONTACT_EMAIL =
@@ -280,8 +280,8 @@ export default function ContactSection() {
               {isSubmitting
                 ? 'Sending…'
                 : status === 'success'
-                ? "Sent ✓ — we'll reply soon"
-                : 'Send brief'}
+                  ? "Sent ✓ — we'll reply soon"
+                  : 'Send brief'}
             </button>
 
             <div className="form__alt">

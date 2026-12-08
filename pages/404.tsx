@@ -34,7 +34,6 @@ export default function NotFoundPage() {
               alt="Vrinda Tech Digital Solutions logo"
               width={64}
               height={64}
-              className="h-full w-full object-cover scale-105"
             />
           </div>
           <p className="eyebrow">Error 404</p>

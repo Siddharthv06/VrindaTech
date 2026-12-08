@@ -1,6 +1,6 @@
 # Vrinda Tech Digital Solutions — Web & App Design
 
-A responsive, token-driven marketing website built with **Next.js (Pages Router)**, **TypeScript**, **Tailwind CSS**, **Lenis**, **Lucide React**, and **Poppins**.
+A responsive, token-driven marketing website built with **Next.js (Pages Router)**, **TypeScript**, **CSS custom properties**, **Lenis**, and **Poppins**.
 
 ## Project Structure
 

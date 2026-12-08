@@ -3,9 +3,9 @@ import BrowserMockup from './BrowserMockup';
 
 const ROTOR_LINES = [
   'grow your business.',
-  'tell your story.',
-  'win you customers.',
-  'get you found.',
+  'design your brand.',
+  'build your platform.',
+  'scale your leads.',
 ];
 
 export default function Hero() {
@@ -50,11 +50,13 @@ export default function Hero() {
       <div className="wrap">
         <div className="hero__grid">
           <div className="hero-enter">
-            <p className="eyebrow">Web &amp; App Design </p>
-            <h1 style={{ marginTop: 12 }}>Websites &amp; web apps that</h1>
+            <p className="eyebrow">
+              Design &middot; Development &middot; Growth 
+            </p>
+            <h1 style={{ marginTop: 12 }}>We design it, build it, and</h1>
             <div
               className="rotor"
-              aria-label="grow your business, tell your story, win you customers, get you found"
+              aria-label="grow your business, design your brand, build your platform, scale your leads"
             >
               {ROTOR_LINES.map((line, idx) => {
                 const prevIdx = (rotorIdx - 1 + ROTOR_LINES.length) % ROTOR_LINES.length;
@@ -62,8 +64,8 @@ export default function Hero() {
                   idx === rotorIdx
                     ? 'is-active'
                     : idx === prevIdx
-                    ? 'is-above'
-                    : 'is-below';
+                      ? 'is-above'
+                      : 'is-below';
                 return (
                   <span key={line} className={`rotor__i ${stateClass}`}>
                     {line}
@@ -72,14 +74,14 @@ export default function Hero() {
               })}
             </div>
             <p className="lead">
-              More than a good-looking page &mdash; a website built to bring you customers. Fast on every phone, easy to find on Google <em>and</em> AI, and built to turn visitors into enquiries.
+              Not just a marketing agency &mdash; Vrinda Tech Digital Solutions designs user interfaces, engineers websites and e-commerce stores, and drives SEO, GEO, Google Ads, and omnichannel growth under one roof.
             </p>
             <div className="hero__cta">
               <a className="btn" href="#start">
-                Start your project
+                Let&apos;s Connect
               </a>
-              <a className="btn btn--ghost" href="#work">
-                See what you get
+              <a className="btn btn--ghost" href="#services">
+                Explore 26 services
               </a>
             </div>
           </div>

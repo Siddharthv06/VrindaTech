@@ -1,20 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Menu, MessageCircle, X } from 'lucide-react';
 
-const WORK_ITEMS = [
-  { num: '01', name: 'Live Work Showcase', tag: 'PORTFOLIO', href: '#work' },
-  { num: '02', name: 'Growth & Conversion Engine', tag: 'FEATURES', href: '#engine' },
-  { num: '03', name: 'Our Process', tag: 'PROCESS', href: '#how' },
-  { num: '04', name: 'Website vs Web App', tag: 'GUIDE', href: '#honest' },
-  { num: '05', name: 'Why Vrinda Tech', tag: 'STUDIO', href: '#why-us' },
-  { num: '06', name: 'Digital Marketing', tag: 'GROWTH', href: '#growth' },
-  { num: '07', name: 'Start a Project', tag: 'CONTACT', href: '#start' },
+const WHATSAPP_NUMBER =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+917700920633';
+
+const NAV_PAGES = [
+  { label: 'Home', href: '#top' },
+  { label: 'Services', href: '#services' },
+  { label: 'About Us', href: '#why-us' },
+  { label: 'Portfolio', href: '#work' },
+  { label: 'Contact Us', href: '#start' },
+];
+
+const SERVICE_MENU = [
+  { id: 'design-dev', num: '01', name: 'Design & Development', tag: 'WEB & UI/UX' },
+  { id: 'seo-opt', num: '02', name: 'SEO & Optimization', tag: 'SEO · GEO · CRO' },
+  { id: 'perf-ads', num: '03', name: 'Performance & Ads', tag: 'ADS & LEADS' },
+  { id: 'content-brand', num: '04', name: 'Content & Branding', tag: 'BRAND & ORM' },
+  { id: 'marketing-channels', num: '05', name: 'Marketing Channels', tag: 'OMNICHANNEL' },
+  { id: 'social-platform', num: '06', name: 'Social & Platform Marketing', tag: 'PLATFORMS' },
 ];
 
 export default function Navbar() {
   const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const btnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -26,7 +38,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !mobileOpen) return;
 
     const handleDocClick = (event: MouseEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(event.target as Node)) {
@@ -37,6 +49,7 @@ export default function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpen(false);
+        setMobileOpen(false);
         btnRef.current?.focus();
       }
     };
@@ -47,7 +60,20 @@ export default function Navbar() {
       document.removeEventListener('click', handleDocClick);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open]);
+  }, [open, mobileOpen]);
+
+  const handleSelectService = (categoryId: string) => {
+    setOpen(false);
+    setMobileOpen(false);
+    window.dispatchEvent(
+      new CustomEvent('vrinda:select-service', { detail: categoryId })
+    );
+  };
+
+  const whatsappDigits = WHATSAPP_NUMBER.replace(/\D/g, '');
+  const whatsappHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+    "Hi Vrinda Tech Digital Solutions, I'd like to hire your team for web design, development, or digital marketing."
+  )}`;
 
   return (
     <header className={`head${stuck ? ' is-stuck' : ''}`} id="head">
@@ -64,16 +90,32 @@ export default function Navbar() {
               width={38}
               height={38}
               priority
-              className="h-full w-full object-cover scale-105"
             />
           </span>
           <span>
             Vrinda <span className="n">T</span>ech
-            <span className="bsub">Digital Solutions &middot; Web &amp; App</span>
+            <span className="bsub">Digital Solutions &middot; Web &amp; Growth</span>
           </span>
         </Link>
 
         <nav className="head__nav" aria-label="Primary">
+          {NAV_PAGES.map((page) => (
+            <a key={page.href} href={page.href}>
+              {page.label}
+            </a>
+          ))}
+
+          <a
+            className="head__wa"
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hire Us on WhatsApp"
+          >
+            <MessageCircle size={15} aria-hidden="true" />
+            Hire Us
+          </a>
+
           <div className="owk" ref={wrapRef} data-open={open ? '' : undefined}>
             <button
               ref={btnRef}
@@ -86,7 +128,7 @@ export default function Navbar() {
                 setOpen((prev) => !prev);
               }}
             >
-              Our Work
+              Services
               <svg className="owk__car" viewBox="0 0 10 6" aria-hidden="true">
                 <path
                   d="M1 1l4 4 4-4"
@@ -98,16 +140,14 @@ export default function Navbar() {
               </svg>
             </button>
 
-            <div className="owk__menu" role="menu">
-              {WORK_ITEMS.map((item) => (
+            <div className="owk__menu" role="menu" aria-label="Service Categories">
+              {SERVICE_MENU.map((item) => (
                 <a
-                  key={item.num}
+                  key={item.id}
                   className="owk__i"
                   role="menuitem"
-                  href={item.href}
-                  target={undefined}
-                  rel={undefined}
-                  onClick={() => setOpen(false)}
+                  href="#services"
+                  onClick={() => handleSelectService(item.id)}
                 >
                   <span className="owk__n">{item.num}</span>
                   <span className="owk__nm">{item.name}</span>
@@ -116,8 +156,48 @@ export default function Navbar() {
               ))}
             </div>
           </div>
+
+          <button
+            type="button"
+            className="head__mob-btn"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <Menu size={20} aria-hidden="true" />
+            )}
+          </button>
         </nav>
       </div>
+
+      {mobileOpen && (
+        <nav id="mobile-menu" className="head__drawer" aria-label="Mobile Navigation">
+          {NAV_PAGES.map((page) => (
+            <a
+              key={page.href}
+              href={page.href}
+              onClick={() => setMobileOpen(false)}
+            >
+              <span>{page.label}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          ))}
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            style={{ color: '#14532d' }}
+          >
+            <span>Hire Us on WhatsApp</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </nav>
+      )}
     </header>
   );
 }

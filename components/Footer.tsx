@@ -19,7 +19,6 @@ export default function Footer() {
                 alt="Vrinda Tech Digital Solutions logo"
                 width={46}
                 height={46}
-                className="h-full w-full object-cover scale-105"
               />
             </span>
             <span>
@@ -32,19 +31,18 @@ export default function Footer() {
             </span>
           </div>
           <p>
-            Creative Agency Thinking. Production House Execution. Visuals, websites, web apps &amp; digital growth &mdash; built under one roof by Vrinda Tech Digital Solutions.
+            We design it, build it, and grow it. Website development, UI/UX, e-commerce, SEO, GEO, performance ads, and omnichannel marketing under one roof.
           </p>
         </div>
 
         <div className="foot__col">
           <h4>Explore</h4>
           <a href="#top">Home</a>
-          <a href="#work">Our Work</a>
-          <a href="#engine">What&apos;s Included</a>
+          <a href="#services">Services</a>
+          <a href="#why-us">About Us</a>
+          <a href="#work">Portfolio</a>
           <a href="#how">Process</a>
-          <a href="#honest">Web vs App</a>
-          <a href="#why-us">Why Us</a>
-          <a href="#start">Contact</a>
+          <a href="#start">Contact Us</a>
         </div>
 
         <div className="foot__col">

@@ -60,13 +60,13 @@ export default function WhyUsSection() {
       <section className="section section--dark" id="why-us">
         <div className="wrap why why__grid">
           <div>
-            <p className="eyebrow">Why Vrinda Tech Digital Solutions</p>
+            <p className="eyebrow">About Us &middot; Vrinda Tech Digital Solutions</p>
             <h2 style={{ marginTop: 13 }}>
-              Creative Agency Thinking.{' '}
-              <span className="serif coral">Production House Execution.</span>
+              Design, Technology &amp; Growth.{' '}
+              <span className="serif coral">Working As One Team.</span>
             </h2>
             <p className="lead">
-              We&apos;re not just a website company. Vrinda Tech Digital Solutions combines creative visual storytelling with modern web and app engineering &mdash; strategy, design, content, and code, all built by one integrated team so everything works together.
+              We&apos;re not just a marketing agency or just a dev shop. Vrinda Tech Digital Solutions combines UI/UX design, website &amp; e-commerce development, SEO, GEO, paid ads, and omnichannel growth under one roof.
             </p>
           </div>
 
@@ -106,9 +106,9 @@ export default function WhyUsSection() {
             href="#start"
           >
             <span className="xlink__tx">
-              <b>We build it. Then we grow it.</b>
+              <b>We design it. We build it. We grow it.</b>
               <span>
-                A great site is step one. Vrinda Tech Digital Solutions turns it into a steady stream of enquiries &mdash; SEO, Google Ads and LinkedIn, from the same team.
+                Combine bespoke UI/UX &amp; web engineering with SEO, GEO, Google Ads, WhatsApp, and social platform growth from one team.
               </span>
             </span>
             <span className="xlink__go">
