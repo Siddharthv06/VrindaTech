@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 
 const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+917700920633';
 
 const NAV_PAGES = [
-  { label: 'Home', href: '#top' },
-  { label: 'About Us', href: '#why-us' },
-  { label: 'Portfolio', href: '#work' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'Contact Us', href: '#start' },
+  { label: 'Home', href: '/#top' },
+  { label: 'Portfolio', href: '/#work' },
+  { label: 'About Us', href: '/#why-us' },
+  { label: 'Blog', href: '/#blog' },
+  { label: 'Contact Us', href: '/#start' },
 ];
 
 const SERVICE_MENU = [
@@ -28,9 +28,10 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const headerRef = useRef<HTMLElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const mobWrapRef = useRef<HTMLDivElement | null>(null);
   const btnRef = useRef<HTMLButtonElement | null>(null);
+  const mobBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 40);
@@ -47,16 +48,21 @@ export default function Navbar() {
       if (wrapRef.current && !wrapRef.current.contains(target)) {
         setOpen(false);
       }
-      if (mobileOpen && headerRef.current && !headerRef.current.contains(target)) {
+      if (mobWrapRef.current && !mobWrapRef.current.contains(target)) {
         setMobileOpen(false);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setOpen(false);
-        setMobileOpen(false);
-        btnRef.current?.focus();
+        if (open) {
+          setOpen(false);
+          btnRef.current?.focus();
+        }
+        if (mobileOpen) {
+          setMobileOpen(false);
+          mobBtnRef.current?.focus();
+        }
       }
     };
 
@@ -83,14 +89,10 @@ export default function Navbar() {
   )}`;
 
   return (
-    <header
-      ref={headerRef}
-      className={`head${stuck ? ' is-stuck' : ''}${mobileOpen ? ' is-open' : ''}`}
-      id="head"
-    >
+    <header className={`head${stuck ? ' is-stuck' : ''}`} id="head">
       <div className="wrap head__row">
         <Link
-          href="#top"
+          href="/#top"
           className="brandmark"
           aria-label="Vrinda Tech Digital Solutions — Home"
         >
@@ -109,11 +111,11 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="head__nav" aria-label="Primary">
+        <nav className="head__nav head__main-nav" aria-label="Primary">
           {NAV_PAGES.map((page) => (
-            <a key={page.href} href={page.href}>
+            <Link key={page.href} href={page.href}>
               {page.label}
-            </a>
+            </Link>
           ))}
 
           <a
@@ -127,7 +129,12 @@ export default function Navbar() {
             Hire Us
           </a>
 
-          <div className="owk" ref={wrapRef} data-open={open ? '' : undefined}>
+          {/* Desktop Services Dropdown */}
+          <div
+            className={`owk owk--desktop${open ? ' is-open' : ''}`}
+            ref={wrapRef}
+            data-open={open ? '' : undefined}
+          >
             <button
               ref={btnRef}
               className="owk__btn"
@@ -153,110 +160,141 @@ export default function Navbar() {
 
             <div className="owk__menu" role="menu" aria-label="Service Categories">
               {SERVICE_MENU.map((item) => (
-                <a
+                <Link
                   key={item.id}
                   className="owk__i"
                   role="menuitem"
-                  href="#services"
+                  href="/#services"
                   onClick={() => handleSelectService(item.id)}
                 >
                   <span className="owk__n">{item.num}</span>
                   <span className="owk__nm">{item.name}</span>
                   <span className="owk__t">{item.tag}</span>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            className="head__mob-btn"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={(e) => {
-              e.stopPropagation();
-              setMobileOpen((prev) => !prev);
-            }}
-          >
-            {mobileOpen ? (
-              <X size={20} aria-hidden="true" />
-            ) : (
-              <Menu size={20} aria-hidden="true" />
-            )}
-          </button>
         </nav>
-      </div>
 
-      {mobileOpen && (
-        <nav id="mobile-menu" className="head__drawer" aria-label="Mobile Navigation">
-          <a href="#top" onClick={() => setMobileOpen(false)}>
-            <span>Home</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-
-          <button
-            type="button"
-            className="mob-dd__btn"
-            aria-expanded={mobileServicesOpen}
-            aria-controls="mobile-services-dropdown"
-            onClick={() => setMobileServicesOpen((prev) => !prev)}
-          >
-            <span>Services (26)</span>
-            <ChevronDown
-              size={16}
-              aria-hidden="true"
-              style={{
-                transform: mobileServicesOpen ? 'rotate(180deg)' : 'none',
-                transition: 'transform 0.2s ease',
+        {/* Mobile View Dropdown Menu (shown when main navbar is hidden) */}
+        <div
+          className={`owk owk--mobile${mobileOpen ? ' is-open' : ''}`}
+          ref={mobWrapRef}
+          data-open={mobileOpen ? '' : undefined}
+        >
+            <button
+              ref={mobBtnRef}
+              type="button"
+              className="owk__btn"
+              aria-expanded={mobileOpen}
+              aria-haspopup="menu"
+              aria-controls="mobile-dropdown-menu"
+              onClick={(e) => {
+                e.stopPropagation();
+                setMobileOpen((prev) => !prev);
               }}
-            />
-          </button>
-
-          {mobileServicesOpen && (
-            <div id="mobile-services-dropdown" className="mob-dd__list">
-              <a href="#services" onClick={() => setMobileOpen(false)}>
-                <span>All 6 Service Pillars</span>
-                <span>VIEW ALL</span>
-              </a>
-              {SERVICE_MENU.map((item) => (
-                <a
-                  key={item.id}
-                  href="#services"
-                  onClick={() => handleSelectService(item.id)}
-                >
-                  <span>
-                    {item.num}. {item.name}
-                  </span>
-                  <span>{item.tag}</span>
-                </a>
-              ))}
-            </div>
-          )}
-
-          {NAV_PAGES.filter((p) => p.href !== '#top').map((page) => (
-            <a
-              key={page.href}
-              href={page.href}
-              onClick={() => setMobileOpen(false)}
             >
-              <span>{page.label}</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          ))}
+              Menu
+              <svg className="owk__car" viewBox="0 0 10 6" aria-hidden="true">
+                <path
+                  d="M1 1l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-            style={{ color: '#14532d' }}
-          >
-            <span>Hire Us on WhatsApp</span>
-            <span aria-hidden="true">&nearr;</span>
-          </a>
-        </nav>
-      )}
+            <div
+              id="mobile-dropdown-menu"
+              className="owk__menu"
+              role="menu"
+              aria-label="Mobile Navigation Menu"
+            >
+              <Link
+                className="owk__i"
+                role="menuitem"
+                href="/#top"
+                onClick={() => setMobileOpen(false)}
+              >
+                <span className="owk__nm">Home</span>
+                <span className="owk__t">&rarr;</span>
+              </Link>
+
+              <button
+                type="button"
+                className="owk__i owk__subbtn"
+                aria-expanded={mobileServicesOpen}
+                aria-controls="mobile-services-sublist"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMobileServicesOpen((prev) => !prev);
+                }}
+              >
+                <span className="owk__nm">Services (26)</span>
+                <span className="owk__t" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  PILLARS
+                  <ChevronDown
+                    size={13}
+                    aria-hidden="true"
+                    style={{
+                      transform: mobileServicesOpen ? 'rotate(180deg)' : 'none',
+                      transition: 'transform 0.2s ease',
+                    }}
+                  />
+                </span>
+              </button>
+
+              {mobileServicesOpen && (
+                <div id="mobile-services-sublist" className="owk__sublist">
+                  {SERVICE_MENU.map((item) => (
+                    <Link
+                      key={item.id}
+                      className="owk__i"
+                      role="menuitem"
+                      href="/#services"
+                      onClick={() => handleSelectService(item.id)}
+                    >
+                      <span className="owk__n">{item.num}</span>
+                      <span className="owk__nm">{item.name}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {NAV_PAGES.filter((p) => p.href !== '/#top').map((page) => (
+                <Link
+                  key={page.href}
+                  className="owk__i"
+                  role="menuitem"
+                  href={page.href}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span className="owk__nm">{page.label}</span>
+                  <span className="owk__t">&rarr;</span>
+                </Link>
+              ))}
+
+              <a
+                className="owk__i"
+                role="menuitem"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                style={{ borderTop: '1px solid rgba(240, 196, 108, 0.16)', marginTop: 4 }}
+              >
+                <span className="owk__nm" style={{ color: '#25d366' }}>
+                  Hire Us on WhatsApp
+                </span>
+                <span className="owk__t" style={{ color: '#25d366' }}>
+                  CHAT
+                </span>
+              </a>
+            </div>
+          </div>
+      </div>
     </header>
   );
 }

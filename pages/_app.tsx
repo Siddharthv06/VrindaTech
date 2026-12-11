@@ -60,11 +60,15 @@ export default function App({ Component, pageProps }: AppProps) {
 
     const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
-      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      const anchor = target?.closest('a[href^="#"], a[href^="/#"]') as HTMLAnchorElement | null;
       if (!anchor) return;
 
-      const href = anchor.getAttribute('href');
-      if (!href || href.length < 2) return;
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref) return;
+      if (rawHref.startsWith('/#') && window.location.pathname !== '/') return;
+
+      const href = rawHref.startsWith('/#') ? rawHref.slice(1) : rawHref;
+      if (href.length < 2) return;
 
       const section = document.querySelector(href);
       if (section instanceof HTMLElement) {

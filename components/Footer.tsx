@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@vrindatech.com';
@@ -37,13 +38,13 @@ export default function Footer() {
 
         <div className="foot__col">
           <h4>Explore</h4>
-          <a href="#top">Home</a>
-          <a href="#services">Services</a>
-          <a href="#why-us">About Us</a>
-          <a href="#work">Portfolio</a>
-          <a href="#blog">Blog</a>
-          <a href="#how">Process</a>
-          <a href="#start">Contact Us</a>
+          <Link href="/#top">Home</Link>
+          <Link href="/#services">Services</Link>
+          <Link href="/#why-us">About Us</Link>
+          <Link href="/#work">Portfolio</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/#how">Process</Link>
+          <Link href="/#start">Contact Us</Link>
         </div>
 
         <div className="foot__col">

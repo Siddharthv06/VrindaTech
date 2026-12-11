@@ -13,19 +13,26 @@ import Footer from '@/components/Footer';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vrindatech.com';
-const CANONICAL_URL = `${SITE_URL}/web-app`;
+const CANONICAL_URL = `${SITE_URL}/`;
 const PAGE_TITLE =
   'Vrinda Tech Digital Solutions — Website Development, UI/UX, SEO, GEO & Digital Marketing';
 const PAGE_DESCRIPTION =
-  'Vrinda Tech Digital Solutions designs, builds, and grows businesses with Website Development, UI/UX Design, E-commerce, SEO, Local SEO, GEO, CRO, Google Ads, Content Marketing, WhatsApp & Social Platform Marketing.';
+  'Vrinda Tech Digital Solutions designs, builds, and grows businesses with Website Development, UI/UX Design, E-commerce Solutions, SEO, Local SEO, GEO, CRO, Google Ads, Performance Marketing, Content Marketing, ORM, WhatsApp & Social Platform Marketing.';
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      name: 'Vrinda Tech Digital Solutions',
+      url: CANONICAL_URL,
+      description: PAGE_DESCRIPTION,
+    },
+    {
       '@type': 'ProfessionalService',
       name: 'Vrinda Tech Digital Solutions',
       url: CANONICAL_URL,
+      image: `${SITE_URL}/logo/brand-logo.jpg`,
       description: PAGE_DESCRIPTION,
       serviceType: [
         'Website Development',
@@ -35,20 +42,48 @@ const STRUCTURED_DATA = {
         'Local SEO',
         'Generative Engine Optimization (GEO)',
         'Conversion Rate Optimization (CRO)',
-        'Google Ads & Performance Marketing',
+        'Google Ads',
+        'Performance Marketing',
+        'Lead Generation & Funnel Marketing',
         'Content Marketing & Online Reputation Management',
-        'WhatsApp, Email, Truecaller & Social Media Marketing',
+        'Strategy Consulting',
+        'Social Media, Email, WhatsApp, Truecaller & Influencer Marketing',
+        'YouTube, LinkedIn, TikTok, X (Twitter) & Reddit Marketing',
       ],
     },
     {
       '@type': 'Blog',
       name: 'Vrinda Tech Digital Solutions SEO & Growth Insights',
+      url: `${CANONICAL_URL}#blog`,
       blogPost: BLOG_POSTS.map((post) => ({
         '@type': 'BlogPosting',
         headline: post.title,
+        description: post.excerpt,
         datePublished: post.datePublished,
         keywords: post.keywords.join(', '),
+        author: { '@type': 'Organization', name: 'Vrinda Tech Digital Solutions' },
       })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What services does Vrinda Tech Digital Solutions offer?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Vrinda Tech Digital Solutions provides 26 services across 6 pillars: Design & Development (Website Development, UI/UX Design, E-commerce), SEO & Optimization (SEO, Local SEO, GEO, CRO), Performance & Advertising (Google Ads, Performance Marketing, Lead Generation, Funnel Marketing), Content & Branding, Marketing Channels (WhatsApp, Email, Truecaller, Influencer), and Social & Platform Marketing (YouTube, LinkedIn, TikTok, X, Reddit).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do SEO, Local SEO, and Generative Engine Optimization (GEO) work together?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'SEO optimizes technical site speed, structure, and metadata for Google Search; Local SEO builds regional visibility; and GEO structures clear factual answers and JSON-LD schema so AI engines like ChatGPT and Gemini can cite your business.',
+          },
+        },
+      ],
     },
   ],
 };
@@ -65,21 +100,32 @@ export default function HomePage() {
         <meta name="description" content={PAGE_DESCRIPTION} />
         <meta
           name="keywords"
-          content="Website Development, UI/UX Design, E-commerce Solutions, SEO, Local SEO, Generative Engine Optimization, GEO, CRO, Google Ads, Performance Marketing, Lead Generation, Funnel Marketing, Content Marketing, Online Reputation Management, WhatsApp Marketing, Email Marketing, YouTube Marketing, LinkedIn Marketing, Vrinda Tech Digital Solutions"
+          content="Website Development, UI/UX Design, E-commerce Solutions, Search Engine Optimization, SEO, Local SEO, Generative Engine Optimization, GEO, Conversion Rate Optimization, CRO, Google Ads, Performance Marketing, Lead Generation, Funnel Marketing, Content Marketing, Online Reputation Management, Strategy Consulting, Social Media Marketing, Email Marketing, WhatsApp Marketing, Truecaller Marketing, Influencer Marketing, Digital Marketing, YouTube Marketing, LinkedIn Marketing, TikTok Marketing, X Ads, Reddit Ads, Social Media Management, Vrinda Tech Digital Solutions"
+        />
+        <meta name="author" content="Vrinda Tech Digital Solutions" />
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href={CANONICAL_URL} />
 
         <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_IN" />
         <meta property="og:site_name" content="Vrinda Tech Digital Solutions" />
         <meta property="og:title" content={PAGE_TITLE} />
         <meta property="og:description" content={PAGE_DESCRIPTION} />
         <meta property="og:url" content={CANONICAL_URL} />
         <meta property="og:image" content={`${SITE_URL}/logo/brand-logo.jpg`} />
+        <meta
+          property="og:image:alt"
+          content="Vrinda Tech Digital Solutions — Web Design, Development, SEO & Digital Marketing"
+        />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={PAGE_TITLE} />
         <meta name="twitter:description" content={PAGE_DESCRIPTION} />
+        <meta name="twitter:image" content={`${SITE_URL}/logo/brand-logo.jpg`} />
 
         <script
           type="application/ld+json"
