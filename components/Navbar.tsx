@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 
 const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+917700920633';
 
 const NAV_PAGES = [
   { label: 'Home', href: '#top' },
-  { label: 'Services', href: '#services' },
   { label: 'About Us', href: '#why-us' },
   { label: 'Portfolio', href: '#work' },
+  { label: 'Blog', href: '#blog' },
   { label: 'Contact Us', href: '#start' },
 ];
 
@@ -27,6 +27,8 @@ export default function Navbar() {
   const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const btnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -41,8 +43,12 @@ export default function Navbar() {
     if (!open && !mobileOpen) return;
 
     const handleDocClick = (event: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (wrapRef.current && !wrapRef.current.contains(target)) {
         setOpen(false);
+      }
+      if (mobileOpen && headerRef.current && !headerRef.current.contains(target)) {
+        setMobileOpen(false);
       }
     };
 
@@ -65,6 +71,7 @@ export default function Navbar() {
   const handleSelectService = (categoryId: string) => {
     setOpen(false);
     setMobileOpen(false);
+    setMobileServicesOpen(false);
     window.dispatchEvent(
       new CustomEvent('vrinda:select-service', { detail: categoryId })
     );
@@ -76,7 +83,11 @@ export default function Navbar() {
   )}`;
 
   return (
-    <header className={`head${stuck ? ' is-stuck' : ''}`} id="head">
+    <header
+      ref={headerRef}
+      className={`head${stuck ? ' is-stuck' : ''}${mobileOpen ? ' is-open' : ''}`}
+      id="head"
+    >
       <div className="wrap head__row">
         <Link
           href="#top"
@@ -163,7 +174,10 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setMobileOpen((prev) => !prev);
+            }}
           >
             {mobileOpen ? (
               <X size={20} aria-hidden="true" />
@@ -176,7 +190,51 @@ export default function Navbar() {
 
       {mobileOpen && (
         <nav id="mobile-menu" className="head__drawer" aria-label="Mobile Navigation">
-          {NAV_PAGES.map((page) => (
+          <a href="#top" onClick={() => setMobileOpen(false)}>
+            <span>Home</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+
+          <button
+            type="button"
+            className="mob-dd__btn"
+            aria-expanded={mobileServicesOpen}
+            aria-controls="mobile-services-dropdown"
+            onClick={() => setMobileServicesOpen((prev) => !prev)}
+          >
+            <span>Services (26)</span>
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              style={{
+                transform: mobileServicesOpen ? 'rotate(180deg)' : 'none',
+                transition: 'transform 0.2s ease',
+              }}
+            />
+          </button>
+
+          {mobileServicesOpen && (
+            <div id="mobile-services-dropdown" className="mob-dd__list">
+              <a href="#services" onClick={() => setMobileOpen(false)}>
+                <span>All 6 Service Pillars</span>
+                <span>VIEW ALL</span>
+              </a>
+              {SERVICE_MENU.map((item) => (
+                <a
+                  key={item.id}
+                  href="#services"
+                  onClick={() => handleSelectService(item.id)}
+                >
+                  <span>
+                    {item.num}. {item.name}
+                  </span>
+                  <span>{item.tag}</span>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {NAV_PAGES.filter((p) => p.href !== '#top').map((page) => (
             <a
               key={page.href}
               href={page.href}
@@ -186,6 +244,7 @@ export default function Navbar() {
               <span aria-hidden="true">&rarr;</span>
             </a>
           ))}
+
           <a
             href={whatsappHref}
             target="_blank"

@@ -7,27 +7,49 @@ import FeaturesSection from '@/components/FeaturesSection';
 import ProcessSection from '@/components/ProcessSection';
 import ComparisonSection from '@/components/ComparisonSection';
 import WhyUsSection from '@/components/WhyUsSection';
+import BlogSection, { BLOG_POSTS } from '@/components/BlogSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vrindatech.com';
 const CANONICAL_URL = `${SITE_URL}/web-app`;
-const PAGE_TITLE = 'Web & App Design — Vrinda Tech Digital Solutions';
+const PAGE_TITLE =
+  'Vrinda Tech Digital Solutions — Website Development, UI/UX, SEO, GEO & Digital Marketing';
 const PAGE_DESCRIPTION =
-  'Vrinda Tech Digital Solutions designs and builds world-class websites and web apps for ambitious businesses — fast, bespoke, and wired to convert.';
+  'Vrinda Tech Digital Solutions designs, builds, and grows businesses with Website Development, UI/UX Design, E-commerce, SEO, Local SEO, GEO, CRO, Google Ads, Content Marketing, WhatsApp & Social Platform Marketing.';
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Vrinda Tech Digital Solutions — Web & App Design',
-  url: CANONICAL_URL,
-  description: PAGE_DESCRIPTION,
-  serviceType: [
-    'Website Design',
-    'Web Application Development',
-    'Progressive Web Apps',
-    'SEO & Generative Engine Optimization',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      name: 'Vrinda Tech Digital Solutions',
+      url: CANONICAL_URL,
+      description: PAGE_DESCRIPTION,
+      serviceType: [
+        'Website Development',
+        'UI/UX Design',
+        'E-commerce Solutions',
+        'Search Engine Optimization (SEO)',
+        'Local SEO',
+        'Generative Engine Optimization (GEO)',
+        'Conversion Rate Optimization (CRO)',
+        'Google Ads & Performance Marketing',
+        'Content Marketing & Online Reputation Management',
+        'WhatsApp, Email, Truecaller & Social Media Marketing',
+      ],
+    },
+    {
+      '@type': 'Blog',
+      name: 'Vrinda Tech Digital Solutions SEO & Growth Insights',
+      blogPost: BLOG_POSTS.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        datePublished: post.datePublished,
+        keywords: post.keywords.join(', '),
+      })),
+    },
   ],
 };
 
@@ -41,6 +63,10 @@ export default function HomePage() {
       <Head>
         <title>{PAGE_TITLE}</title>
         <meta name="description" content={PAGE_DESCRIPTION} />
+        <meta
+          name="keywords"
+          content="Website Development, UI/UX Design, E-commerce Solutions, SEO, Local SEO, Generative Engine Optimization, GEO, CRO, Google Ads, Performance Marketing, Lead Generation, Funnel Marketing, Content Marketing, Online Reputation Management, WhatsApp Marketing, Email Marketing, YouTube Marketing, LinkedIn Marketing, Vrinda Tech Digital Solutions"
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href={CANONICAL_URL} />
 
@@ -75,6 +101,7 @@ export default function HomePage() {
         <ProcessSection />
         <ComparisonSection />
         <WhyUsSection />
+        <BlogSection />
         <ContactSection />
       </main>
 
